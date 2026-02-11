@@ -200,6 +200,8 @@ def jacobian(sim, x, *args, **kwargs):
     v = sim.dust.backreaction.B * 2. * sim.gas.eta * sim.grid.r * sim.grid.OmegaK
     # Velocity contribution from torque
     v += sim.gas.torque.v
+    # Velocity contribution from infall
+    v += sim.gas.v.infall
 
     # Helper variables for convenience
     r = sim.grid.r
@@ -423,7 +425,7 @@ def vrad(sim):
         sim.grid.r,
         sim.gas.v.visc,
         sim.gas.torque.v,
-    )
+    ) + sim.gas.v.infall
 
 
 def vtorque(sim):

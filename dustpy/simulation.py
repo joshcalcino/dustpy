@@ -172,7 +172,8 @@ class Simulation(Frame):
         self.gas.v = Group(self, description="Velocities")
         self.gas.v.rad = None
         self.gas.v.visc = None
-        self.gas.v.updater = ["visc", "rad"]
+        self.gas.v.infall = None
+        self.gas.v.updater = ["visc", "infall", "rad"]
         self.gas.updater = ["mu", "T", "alpha", "cs", "Hp", "nu",
                             "rho", "n", "mfp", "P", "eta", "torque", "S"]
 
@@ -756,6 +757,10 @@ class Simulation(Frame):
             self.gas.v.visc = Field(self, np.zeros(shape1),
                                     description="Viscous accretion velocity [cm/s]")
             self.gas.v.visc.updater = std.gas.vvisc
+        # Infall-induced radial velocity
+        if self.gas.v.infall is None:
+            self.gas.v.infall = Field(self, np.zeros(shape1),
+                                      description="Infall-induced radial velocity [cm/s]")
         # Radial gas velocity
         if self.gas.v.rad is None:
             self.gas.v.rad = Field(self, np.zeros(shape1),
